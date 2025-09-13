@@ -1,0 +1,436 @@
+{
+	"info": {
+		"_postman_id": "b0ec80d1-9620-4200-95a4-49b478da5ffe",
+		"name": "codeForTomorrowTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38472777"
+	},
+	"item": [
+		{
+			"name": "authRouter",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"admin@codesfortomorrow.com\",\r\n  \"password\": \"Admin123!@\"\r\n}\r\n\r\n// {\r\n//   \"email\": \"user1@codesfortomorrow.com\",\r\n//   \"password\": \"User123!@\"\r\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"user1@codesfortomorrow.com\",\r\n  \"password\": \"User123!@\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/auth/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoidXNlcjFAY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoidXNlciIsImlhdCI6MTc1Nzc2NjczNSwiZXhwIjoxNzU3Nzk1NTM1fQ.2RugxQbLbd5XOznlEgO0MJ5fX84KoOJt5jZi1lVTSd0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/profile",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "category",
+			"item": [
+				{
+					"name": "create category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoidXNlcjFAY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoidXNlciIsImlhdCI6MTc1Nzc2NjczNSwiZXhwIjoxNzU3Nzk1NTM1fQ.2RugxQbLbd5XOznlEgO0MJ5fX84KoOJt5jZi1lVTSd0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"name\": \"sweeming\" }\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/category",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-categories",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/categories",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"name\": \"Home Cleaning\" }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/category/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"category",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"name\": \"Home Cleaning\" }"
+						},
+						"url": {
+							"raw": "http://localhost:4000/category/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"category",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "service",
+			"item": [
+				{
+					"name": "create service",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Deep Clean\",\r\n  \"type\": \"Normal\",\r\n  \"priceOptions\": [\r\n    { \"duration\": \"1 hour\", \"price\": 150.00, \"type\": \"Hourly\" },\r\n    { \"duration\": \"1 month\", \"price\": 3000.00, \"type\": \"Monthly\" }\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/category/1/service",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"category",
+								"1",
+								"service"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getServoceByCategroryId",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:4000/category/1/services",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"category",
+								"1",
+								"services"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateServiceDetails",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Deep Cleaning Deluxe\",\r\n  \"type\": \"VIP\",\r\n  \"priceOptions\": [\r\n    { \"id\": 5, \"duration\": \"2 hours\", \"price\": 270.00, \"type\": \"Hourly\" },   \r\n    { \"duration\": \"1 week\", \"price\": 1500.00, \"type\": \"Weekly\" }             \r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/category/:categoryId/service/:serviceId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"category",
+								":categoryId",
+								"service",
+								":serviceId"
+							],
+							"variable": [
+								{
+									"key": "categoryId",
+									"value": "1"
+								},
+								{
+									"key": "serviceId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete service",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AY29kZXNmb3J0b21vcnJvdy5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTc3NDQzNTMsImV4cCI6MTc1Nzc3MzE1M30.kcod0VbsRcHrXy3ymZ34dXzb30wNnvqdGBhg6L1fnbA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:4000/category/:categoryId/service/:serviceId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"category",
+								":categoryId",
+								"service",
+								":serviceId"
+							],
+							"variable": [
+								{
+									"key": "categoryId",
+									"value": "1"
+								},
+								{
+									"key": "serviceId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
